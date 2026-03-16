@@ -7,11 +7,10 @@ import bookRoutes from './routes/bookRoutes.js';
 const app = express();
 const PORT = process.env.PORT || 7001;
 
-// Middleware
-app.use(express.json());
 
-// Routes
-app.use('/api/books', bookRoutes);
+// app.use(express.json());
+
+// app.use('/api/books', bookRoutes);
 
 // Connect to database and start server
 connectDB().then(() => {

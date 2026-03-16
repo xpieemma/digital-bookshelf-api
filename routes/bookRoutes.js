@@ -47,7 +47,7 @@ router.put('/:id', async (req, res) => {
     const book = await Book.findByIdAndUpdate(
       req.params.id,
       req.body,
-      { new: true, runValidators: true } // return updated document and run schema validators
+      { returnDocument: 'after', runValidators: true } // return updated document and run schema validators
     );
     if (!book) {
       return res.status(404).json({ message: 'Book not found' });
